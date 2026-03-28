@@ -1,0 +1,22 @@
+name: brats-3d-segmentation
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pytorch
+  - pytorch-cuda=11.8
+  - numpy
+  - matplotlib
+  - scikit-learn
+  - pandas
+  - nibabel
+  - pip
+
+  - pip:
+      - monai
+      - medpy
+      - gdown
