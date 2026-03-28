@@ -1,0 +1,9 @@
+torch
+monai
+nibabel
+medpy
+matplotlib
+scikit-learn
+pandas
+gdown
+numpy
