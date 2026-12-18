@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "3D Brain Tumor Segmentation Using a 3D U-Net with Cross-Validation"
+type: software
+authors:
+  - family-names: Mapp
+    given-names: Jamal
+license: MIT
+repository-code: "https://github.com/Jamal-Mapp/brats-3d-unet-crossval"
+abstract: "Course/project repository: 3D U-Net segmentation of brain tumor regions on a BraTS subset with 5-fold cross-validation."
