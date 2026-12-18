@@ -10,13 +10,17 @@ The goal of this project is to analyze segmentation performance under limited tr
 
 ## Results
 
-| Region | Dice | Hausdorff |
+| Region | Dice | Hausdorff distance |
 |--------|------|-----------|
 | ET     | 0.4577 | 0.0 |
 | TC     | 0.1438 | 84.74 |
 | WT     | 0.1591 | 93.95 |
 
 The model demonstrates stable convergence across folds, but segmentation performance is limited due to class imbalance and short training duration.
+
+> **Note on HD(ET) = 0.0.** In `3d_tumor_crossval.py`, `safe_hd` returns `0.0` whenever the prediction or the ground truth for a region is empty. An HD(ET) of 0.0 in every fold (see Table 2 of the report) therefore reflects empty enhancing-tumor masks rather than perfect boundary agreement, and it should not be read as accurate ET boundary delineation.
+
+> **Evidence class.** These values are as reported from the original run and in `3D_Brain_Tumor_Segmentation.pdf`. The run outputs are not stored in this repository, so the values have not been independently recomputed.
 
 ---
 
@@ -75,7 +79,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run the notebook/script to:  
+Run the script `3d_tumor_crossval.py` to:  
 
 - Download and extract the dataset  
 - Initialize the 3D U-Net model  
@@ -124,3 +128,15 @@ Library versions are intentionally not pinned to maintain compatibility across d
 - Longer training schedules
 - Patch-based training for better memory efficiency
 - Additional evaluation metrics (precision, recall, F1-score)
+
+---
+
+## Repository Contents
+
+| File | Description |
+|------|-------------|
+| `3d_tumor_crossval.py` | Training and evaluation script. It was written for Google Colab: it contains `!` shell commands and uses `/content/` paths, so it does not run as plain local Python without adapting those lines. |
+| `3D_Brain_Tumor_Segmentation.pdf` | Project report (2 pages). |
+| `requirements.txt`, `environment.yml` | Dependencies (versions intentionally not pinned; see Notes). |
+| `CITATION.cff` | Citation metadata. |
+| `LICENSE` | MIT License. |
